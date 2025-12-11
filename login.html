@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Inventory Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.2/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.2/firebase-auth.js"></script>
+
+  <style>
+    body { font-family: Arial; padding: 40px; max-width: 350px; margin: auto; }
+    input, button { width: 100%; padding: 12px; margin-top: 10px; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<h2>Login to Inventory System</h2>
+
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginEmailBtn">Login with Email</button>
+
+<p style="text-align:center;">OR</p>
+
+<button id="loginGoogleBtn">Login with Google</button>
+
+<script>
+  const firebaseConfig = {
+  apiKey: "AIzaSyCzwjjJLPDXszDkvqueliltQsh_lKJBbOA",
+  authDomain: "qrcode-30456.firebaseapp.com",
+  projectId: "qrcode-30456",
+  storageBucket: "qrcode-30456.firebasestorage.app",
+  messagingSenderId: "298824356908",
+  appId: "1:298824356908:web:ebe38cefd44f48127d6d89",
+  measurementId: "G-XTXHEMP4QV"
+};
+
+  const app = firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  document.getElementById("loginEmailBtn").onclick = () => {
+    const email = document.getElementById("email").value;
+    const pass = document.getElementById("password").value;
+
+    auth.signInWithEmailAndPassword(email, pass)
+      .then(() => window.location = "index.html")
+      .catch(alert);
+  };
+
+  document.getElementById("loginGoogleBtn").onclick = () => {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider)
+      .then(() => window.location = "index.html")
+      .catch(alert);
+  };
+</script>
+
+</body>
+</html>
